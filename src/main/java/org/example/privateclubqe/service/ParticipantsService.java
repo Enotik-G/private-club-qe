@@ -18,9 +18,9 @@ public class ParticipantsService {
     @Transactional
     public ParticipantResponse create(ParticipantRequest request) {
         Participants participant = new Participants(
-                request.name(),
+                request.fatherland(),
                 request.surname(),
-                request.fatherland()
+                request.name()
         );
         return toResponse(participantsRepository.save(participant));
     }
