@@ -9,8 +9,13 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor
 public class Participants {
+
+    public Participants(String fatherland, String surname, String name) {
+        this.fatherland = fatherland;
+        this.surname = surname;
+        this.name = name;
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,4 +31,7 @@ public class Participants {
     @OneToMany(mappedBy = "participants")
     private List<Tickets> tickets = new ArrayList<>();
 }
+
+
+
 
