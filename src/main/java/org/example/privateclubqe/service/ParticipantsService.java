@@ -8,6 +8,8 @@ import org.example.privateclubqe.model.Participants;
 import org.example.privateclubqe.repository.ParticipantsRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ParticipantsService {
@@ -22,6 +24,12 @@ public class ParticipantsService {
         );
         return toResponse(participantsRepository.save(participant));
     }
+
+    @Transactional()
+    public List<ParticipantResponse> getAllParticipants() {
+        return participantsRepository.findAll().stream().map(this::toResponse).toList();
+    }
+
     private ParticipantResponse toResponse(Participants participants) {
         return new ParticipantResponse(participants.getId(), participants.getName(), participants.getSurname(),
                 participants.getFatherland(), participants.getTickets());

@@ -13,8 +13,8 @@ public class Participants {
 
     public Participants(String fatherland, String surname, String name) {
         this.fatherland = fatherland;
-        this.surname = surname;
         this.name = name;
+        this.surname = surname;
     }
 
     @Id
