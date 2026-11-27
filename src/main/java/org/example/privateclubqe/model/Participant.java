@@ -9,9 +9,9 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Participants {
+public class Participant {
 
-    public Participants(String fatherland, String surname, String name) {
+    public Participant(String fatherland, String surname, String name) {
         this.fatherland = fatherland;
         this.name = name;
         this.surname = surname;

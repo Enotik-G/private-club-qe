@@ -1,12 +1,13 @@
 package org.example.privateclubqe.service;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.ParticipantRequest;
 import org.example.privateclubqe.dto.ParticipantResponse;
-import org.example.privateclubqe.model.Participants;
+import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.repository.ParticipantsRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -15,9 +16,9 @@ import java.util.List;
 public class ParticipantsService {
     private final ParticipantsRepository participantsRepository;
 
-    @Transactional
+
     public ParticipantResponse create(ParticipantRequest request) {
-        Participants participant = new Participants(
+        Participant participant = new Participant(
                 request.fatherland(),
                 request.surname(),
                 request.name()
@@ -25,12 +26,36 @@ public class ParticipantsService {
         return toResponse(participantsRepository.save(participant));
     }
 
-    @Transactional()
-    public List<ParticipantResponse> getAllParticipants() {
+    public ParticipantResponse getById(Long id) {
+        return participantsRepository.findById(id)
+                .map(this::toResponse)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Участник не найден"));
+    }
+
+    public List<ParticipantResponse> getAll() {
         return participantsRepository.findAll().stream().map(this::toResponse).toList();
     }
 
-    private ParticipantResponse toResponse(Participants participants) {
+    public void removeById(Long id) {
+        participantsRepository.deleteById(id);
+    }
+
+    public ParticipantResponse update(Long id, ParticipantRequest request) {
+        Participant participant = participantsRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Участник не найден"
+                ));
+
+        participant.setName(request.name());
+        participant.setSurname(request.surname());
+        participant.setFatherland(request.fatherland());
+
+        Participant participantSave = participantsRepository.save(participant);
+
+        return toResponse(participantSave);
+    }
+
+    private ParticipantResponse toResponse(Participant participants) {
         return new ParticipantResponse(participants.getId(), participants.getName(), participants.getSurname(),
                 participants.getFatherland(), participants.getTickets());
     }

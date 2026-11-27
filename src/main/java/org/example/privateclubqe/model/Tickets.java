@@ -22,7 +22,7 @@ public class Tickets{
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "participant_id", nullable = false)
-    private Participants participants;
+    private Participant participants;
 
     @Column(name = "used_at")
     private Instant usedAt;

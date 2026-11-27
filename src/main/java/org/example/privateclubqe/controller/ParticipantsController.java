@@ -17,15 +17,32 @@ public class ParticipantsController {
 
     private final ParticipantsService participantsService;
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<ParticipantResponse>> getAllParticipant() {
-        return ResponseEntity.ok(participantsService.getAllParticipants());
+        return ResponseEntity.ok(participantsService.getAll());
+    }
+
+    @GetMapping("/{id}")
+    public ParticipantResponse getById(@PathVariable("id") Long id) {
+        return participantsService.getById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ParticipantResponse createParticipant(@RequestBody ParticipantRequest request) {
+    public ParticipantResponse create(@RequestBody ParticipantRequest request) {
         return participantsService.create(request);
     }
+
+    @PutMapping("/{id}")
+    public ParticipantResponse update(@PathVariable("id") Long id, @RequestBody ParticipantRequest request) {
+        return participantsService.update(id, request);
+    }
+
+    @DeleteMapping("/remove/{id}")
+    public void removeById(@PathVariable("id") Long id) {
+        participantsService.removeById(id);
+    }
+
+
 
 }
