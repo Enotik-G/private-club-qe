@@ -1,6 +1,5 @@
 package org.example.privateclubqe.dto;
 
-import java.time.Instant;
 import java.util.UUID;
 
-public record TicketResponse(UUID id, Long participantId) {}
+public record TicketResponse(Long id, Long participantId, UUID qrToken) {}

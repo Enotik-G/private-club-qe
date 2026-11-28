@@ -7,7 +7,6 @@ import org.example.privateclubqe.service.TicketService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/tickets")
@@ -32,12 +31,12 @@ public class TicketsController {
     }
 
     @PutMapping("/used/{id}")
-    public TicketResponse update(@PathVariable("id") UUID id) {
+    public TicketResponse update(@PathVariable("id") Long id) {
         return ticketService.update(id);
     }
 
     @DeleteMapping("/remove/{id}")
-    public void remove(@PathVariable("id") UUID id) {
+    public void remove(@PathVariable("id") Long id) {
         ticketService.remove(id);
     }
 

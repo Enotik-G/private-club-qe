@@ -9,9 +9,9 @@ import org.example.privateclubqe.repository.ParticipantsRepository;
 import org.example.privateclubqe.repository.TicketsRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -40,20 +40,21 @@ public class TicketService {
         return ticketsRepository.findAll().stream().map(this::toResponse).toList();
     }
 
-    public void remove(UUID id) {
+    public void remove(Long id) {
         ticketsRepository.deleteById(id);
     }
 
-    public TicketResponse update(UUID id) {
-        Tickets ticket = ticketsRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Участник не найден"));
+    @Transactional
+    public TicketResponse update(Long id) {
+        Tickets ticket = ticketsRepository.findTicketById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Билет не найден"));
 
-        ticket.setId(UUID.randomUUID());
+        ticket.setQrToken(UUID.randomUUID());
 
-        return toResponse(ticketsRepository.save(ticket));
+        return toResponse(ticket);
     }
 
     private TicketResponse toResponse(Tickets ticket) {
-        return new TicketResponse(ticket.getId(), ticket.getParticipants().getId());
+        return new TicketResponse(ticket.getId(), ticket.getParticipants().getId(), ticket.getQrToken());
     }
 }

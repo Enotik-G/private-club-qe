@@ -61,7 +61,7 @@ public class ParticipantsService {
 
     private ParticipantResponse toResponse(Participant participants) {
         List<TicketResponse> tickets = participants.getTickets().stream()
-                .map(ticket -> new TicketResponse(ticket.getId(), participants.getId())).toList();
+                .map(ticket -> new TicketResponse(ticket.getId(), participants.getId(), ticket.getQrToken())).toList();
 
         return new ParticipantResponse(participants.getId(), participants.getName(), participants.getSurname(),
                 participants.getFatherland(), tickets);
