@@ -37,7 +37,10 @@ public class ParticipantsService {
     }
 
     public void removeById(Long id) {
-        participantsRepository.deleteById(id);
+        Participant participant = participantsRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Пользователь не найден"));
+        participantsRepository.delete(participant);
     }
 
     public ParticipantResponse update(Long id, ParticipantRequest request) {
