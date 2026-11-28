@@ -8,7 +8,8 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
+@Table(name = "participants")
 public class Participant {
 
     public Participant(String fatherland, String surname, String name) {

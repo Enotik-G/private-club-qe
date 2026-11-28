@@ -3,6 +3,7 @@ package org.example.privateclubqe.service;
 import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.ParticipantRequest;
 import org.example.privateclubqe.dto.ParticipantResponse;
+import org.example.privateclubqe.dto.TicketResponse;
 import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.repository.ParticipantsRepository;
 import org.springframework.http.HttpStatus;
@@ -59,8 +60,11 @@ public class ParticipantsService {
     }
 
     private ParticipantResponse toResponse(Participant participants) {
+        List<TicketResponse> tickets = participants.getTickets().stream()
+                .map(ticket -> new TicketResponse(ticket.getId(), participants.getId(), ticket.getUsedAt())).toList();
+
         return new ParticipantResponse(participants.getId(), participants.getName(), participants.getSurname(),
-                participants.getFatherland(), participants.getTickets());
+                participants.getFatherland(), tickets);
     }
 
 

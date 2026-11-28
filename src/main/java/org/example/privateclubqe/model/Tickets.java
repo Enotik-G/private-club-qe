@@ -13,8 +13,7 @@ import java.util.UUID;
 @Table(name = "tickets")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-
+@NoArgsConstructor
 public class Tickets{
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -26,4 +25,8 @@ public class Tickets{
 
     @Column(name = "used_at")
     private Instant usedAt;
+
+    public Tickets(Participant participants) {
+        this.participants = participants;
+    }
 }
