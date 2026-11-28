@@ -23,9 +23,6 @@ public class Tickets{
     @JoinColumn(name = "participant_id", nullable = false)
     private Participant participants;
 
-    @Column(name = "used_at")
-    private Instant usedAt;
-
     public Tickets(Participant participants) {
         this.participants = participants;
     }

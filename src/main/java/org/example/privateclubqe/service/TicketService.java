@@ -48,12 +48,12 @@ public class TicketService {
         Tickets ticket = ticketsRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Участник не найден"));
 
-        ticket.setUsedAt(Instant.now());
+        ticket.setId(UUID.randomUUID());
 
         return toResponse(ticketsRepository.save(ticket));
     }
 
     private TicketResponse toResponse(Tickets ticket) {
-        return new TicketResponse(ticket.getId(), ticket.getParticipants().getId(), ticket.getUsedAt());
+        return new TicketResponse(ticket.getId(), ticket.getParticipants().getId());
     }
 }
