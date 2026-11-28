@@ -40,7 +40,7 @@ public class ParticipantsController {
 
     @DeleteMapping("/remove/{id}")
     public void removeById(@PathVariable("id") Long id) {
-        participantsService.removeById(id);
+        participantsService.remove(id);
     }
 
 

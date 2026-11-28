@@ -37,7 +37,7 @@ public class ParticipantsService {
         return participantsRepository.findAll().stream().map(this::toResponse).toList();
     }
 
-    public void removeById(Long id) {
+    public void remove(Long id) {
         Participant participant = participantsRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Пользователь не найден"));

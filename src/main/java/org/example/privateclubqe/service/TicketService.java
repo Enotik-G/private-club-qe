@@ -11,6 +11,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class TicketService {
@@ -19,14 +23,34 @@ public class TicketService {
     private final ParticipantsRepository participantsRepository;
 
     public TicketResponse create(TicketRequest request) {
-        Participant participant = participantsRepository
-                .findById(request.participantId())
+        Participant participant = participantsRepository.findById(request.participantId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Участник не найден"));
 
         Tickets saved = ticketsRepository.save(new Tickets(participant));
 
         return toResponse(saved);
+    }
+
+    public List<TicketResponse> getTicketsByIdParticipant(Long id) {
+        return ticketsRepository.findAllByParticipants_Id(id).stream().map(this::toResponse).toList();
+    }
+
+    public List<TicketResponse> getAllTickets() {
+        return ticketsRepository.findAll().stream().map(this::toResponse).toList();
+    }
+
+    public void remove(UUID id) {
+        ticketsRepository.deleteById(id);
+    }
+
+    public TicketResponse update(UUID id) {
+        Tickets ticket = ticketsRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Участник не найден"));
+
+        ticket.setUsedAt(Instant.now());
+
+        return toResponse(ticketsRepository.save(ticket));
     }
 
     private TicketResponse toResponse(Tickets ticket) {
