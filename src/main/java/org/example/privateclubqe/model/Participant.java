@@ -7,6 +7,7 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
+@EqualsAndHashCode
 @NoArgsConstructor
 @Table(name = "participants")
 public class Participant {
@@ -25,10 +26,10 @@ public class Participant {
     private String name;
     @Column(nullable = false, length = 255)
     private String surname;
-    @Column(nullable = false, length = 255)
+    @Column(length = 255)
     private String fatherland;
 
-    @OneToMany(mappedBy = "participants")
+    @OneToMany(mappedBy = "participants", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Tickets> tickets = new ArrayList<>();
 }
 

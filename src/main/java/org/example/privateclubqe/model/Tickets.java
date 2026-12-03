@@ -1,15 +1,14 @@
 package org.example.privateclubqe.model;
 import jakarta.persistence.*;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+
 import java.util.UUID;
 
 @Entity
 @Table(name = "tickets")
 @Getter
 @Setter
+@EqualsAndHashCode
 @NoArgsConstructor
 public class Tickets{
     @Id
@@ -22,9 +21,9 @@ public class Tickets{
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "participant_id", nullable = false)
-    private Participant participants;
+    private Participant participant;
 
-    public Tickets(Participant participants) {
-        this.participants = participants;
+    public Tickets(Participant participant) {
+        this.participant = this.participant;
     }
 }
