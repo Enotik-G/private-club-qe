@@ -1,15 +1,12 @@
 package org.example.privateclubqe.controller;
 
-
 import lombok.RequiredArgsConstructor;
+import org.example.privateclubqe.dto.ClubRequest;
 import org.example.privateclubqe.dto.ClubResponse;
+import org.example.privateclubqe.dto.TicketRequest;
 import org.example.privateclubqe.service.ClubService;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.util.UUID;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/club")
@@ -17,9 +14,9 @@ import java.util.UUID;
 public class ClubController {
     private final ClubService clubService;
 
-    @PutMapping("/{id}")
-    public ClubResponse checkQr(@PathVariable("id") UUID qr) {
-        return clubService.checkQr(qr);
+    @PostMapping("/{id}")
+    public ResponseEntity<ClubResponse> checkQr(@RequestBody ClubRequest request) {
+        return ResponseEntity.ok(clubService.checkQr(request.uuid()));
     }
 
 }
