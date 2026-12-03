@@ -4,6 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.TicketRequest;
 import org.example.privateclubqe.dto.TicketResponse;
 import org.example.privateclubqe.service.TicketService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,28 +18,29 @@ public class TicketsController {
     private final TicketService ticketService;
 
     @PostMapping
-    public TicketResponse create(@RequestBody TicketRequest request) {
-        return ticketService.create(request);
+    public ResponseEntity<TicketResponse> create(@RequestBody TicketRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ticketService.create(request));
     }
 
     @GetMapping("/participant/{id}")
-    public List<TicketResponse> getTicketsByParticipantsId(@PathVariable("id") Long id) {
-        return ticketService.getTicketsByIdParticipant(id);
+    public ResponseEntity<List<TicketResponse>> getTicketsByParticipantsId(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(ticketService.getTicketsByIdParticipant(id));
     }
 
     @GetMapping("/all")
-    public List<TicketResponse> getAll() {
-        return ticketService.getAllTickets();
+    public ResponseEntity<List<TicketResponse>> getAll() {
+        return ResponseEntity.ok(ticketService.getAllTickets());
     }
 
     @PutMapping("/used/{id}")
-    public TicketResponse update(@PathVariable("id") Long id) {
-        return ticketService.update(id);
+    public ResponseEntity<TicketResponse> update(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(ticketService.update(id));
     }
 
     @DeleteMapping("/remove/{id}")
-    public void remove(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> remove(@PathVariable("id") Long id) {
         ticketService.remove(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
