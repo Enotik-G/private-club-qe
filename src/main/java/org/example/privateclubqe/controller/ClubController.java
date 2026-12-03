@@ -1,5 +1,6 @@
 package org.example.privateclubqe.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.ClubRequest;
 import org.example.privateclubqe.dto.ClubResponse;
@@ -14,7 +15,7 @@ public class ClubController {
     private final ClubService clubService;
 
     @PostMapping("/{id}")
-    public ResponseEntity<ClubResponse> checkQr(@RequestBody ClubRequest request) {
+    public ResponseEntity<ClubResponse> checkQr(@Valid @RequestBody ClubRequest request) {
         return ResponseEntity.ok(clubService.checkQr(request.uuid()));
     }
 

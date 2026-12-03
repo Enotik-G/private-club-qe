@@ -1,5 +1,6 @@
 package org.example.privateclubqe.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.TicketRequest;
 import org.example.privateclubqe.dto.TicketResponse;
@@ -18,7 +19,7 @@ public class TicketsController {
     private final TicketService ticketService;
 
     @PostMapping
-    public ResponseEntity<TicketResponse> create(@RequestBody TicketRequest request) {
+    public ResponseEntity<TicketResponse> create(@Valid @RequestBody TicketRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ticketService.create(request));
     }
 

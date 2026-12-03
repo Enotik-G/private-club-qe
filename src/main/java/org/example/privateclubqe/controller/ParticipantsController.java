@@ -1,5 +1,6 @@
 package org.example.privateclubqe.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.ParticipantRequest;
 import org.example.privateclubqe.dto.ParticipantResponse;
@@ -28,13 +29,13 @@ public class ParticipantsController {
     }
 
     @PostMapping
-    public ResponseEntity<ParticipantResponse> create(@RequestBody ParticipantRequest request) {
+    public ResponseEntity<ParticipantResponse> create(@Valid @RequestBody ParticipantRequest request) {
         ParticipantResponse response = participantsService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ParticipantResponse> update(@PathVariable("id") Long id, @RequestBody ParticipantRequest request) {
+    public ResponseEntity<ParticipantResponse> update(@PathVariable("id") Long id, @Valid @RequestBody ParticipantRequest request) {
         return ResponseEntity.ok(participantsService.update(id, request));
     }
 
