@@ -3,7 +3,6 @@ package org.example.privateclubqe.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.ClubRequest;
 import org.example.privateclubqe.dto.ClubResponse;
-import org.example.privateclubqe.dto.TicketRequest;
 import org.example.privateclubqe.service.ClubService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
