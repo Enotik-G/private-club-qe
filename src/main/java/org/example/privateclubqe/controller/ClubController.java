@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/club")
+@RequestMapping("/api/v1/club")
 @RequiredArgsConstructor
 public class ClubController {
     private final ClubService clubService;
