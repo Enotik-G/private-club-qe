@@ -23,24 +23,25 @@ public class ParticipantsController {
     }
 
     @GetMapping("/{id}")
-    public ParticipantResponse getById(@PathVariable("id") Long id) {
-        return participantsService.getById(id);
+    public ResponseEntity<ParticipantResponse> getById(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(participantsService.getById(id));
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ParticipantResponse create(@RequestBody ParticipantRequest request) {
-        return participantsService.create(request);
+    public ResponseEntity<ParticipantResponse> create(@RequestBody ParticipantRequest request) {
+        ParticipantResponse response = participantsService.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PutMapping("/{id}")
-    public ParticipantResponse update(@PathVariable("id") Long id, @RequestBody ParticipantRequest request) {
-        return participantsService.update(id, request);
+    public ResponseEntity<ParticipantResponse> update(@PathVariable("id") Long id, @RequestBody ParticipantRequest request) {
+        return ResponseEntity.ok(participantsService.update(id, request));
     }
 
     @DeleteMapping("/remove/{id}")
-    public void removeById(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> removeById(@PathVariable("id") Long id) {
         participantsService.remove(id);
+        return ResponseEntity.noContent().build();
     }
 
 
