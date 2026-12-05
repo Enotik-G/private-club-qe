@@ -2,13 +2,13 @@ package org.example.privateclubqe.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.ClubResponse;
+import org.example.privateclubqe.exeption.TicketNotFoundException;
 import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.model.Ticket;
 import org.example.privateclubqe.repository.TicketsRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
+
 import java.util.UUID;
 
 @Service
@@ -19,7 +19,7 @@ public class ClubService {
     @Transactional
     public ClubResponse checkQr(UUID qr) {
         Ticket ticket = ticketsRepository.findByQrToken(qr)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "QR-код недействителен, вход запрещён"));
+                .orElseThrow(() -> new TicketNotFoundException("QR-код недействителен, вход запрещён"));
         ticket.setQrToken(UUID.randomUUID());
         Participant participant = ticket.getParticipant();
         return new ClubResponse(participant.getName(), participant.getSurname(), participant.getFatherland());

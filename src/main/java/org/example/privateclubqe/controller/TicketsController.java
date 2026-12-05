@@ -32,7 +32,7 @@ public class TicketsController {
     }
 
     @GetMapping("/all")
-    public ResponseEntity<Page<TicketResponse>> getAll(@PageableDefault(size = 10)Pageable pageable) {
+    public ResponseEntity<Page<TicketResponse>> getAll(@PageableDefault(size = 10) Pageable pageable) {
         return ResponseEntity.ok(ticketService.getAllTickets(pageable));
     }
 
