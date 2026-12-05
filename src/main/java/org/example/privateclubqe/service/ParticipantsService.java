@@ -7,6 +7,8 @@ import org.example.privateclubqe.exeption.ParticipantNotFoundException;
 import org.example.privateclubqe.mapper.ParticipantMapper;
 import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.repository.ParticipantsRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -33,10 +35,8 @@ public class ParticipantsService {
         return participantMapper.toResponse(participant);
     }
 
-    public List<ParticipantResponse> getAll() {
-        return participantMapper.toListResponse(
-                participantsRepository.findAll()
-        );
+    public Page<ParticipantResponse> getAll(Pageable pageable) {
+        return participantsRepository.findAll(pageable).map(participantMapper::toResponse);
     }
 
     public void remove(Long id) {
