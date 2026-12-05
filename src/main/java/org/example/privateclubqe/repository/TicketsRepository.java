@@ -1,7 +1,7 @@
 package org.example.privateclubqe.repository;
 
 import jakarta.persistence.LockModeType;
-import org.example.privateclubqe.model.Tickets;
+import org.example.privateclubqe.model.Ticket;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 
@@ -9,13 +9,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface TicketsRepository extends JpaRepository<Tickets, Long> {
-    List<Tickets> findAllByParticipants_Id(Long participantId);
+public interface TicketsRepository extends JpaRepository<Ticket, Long> {
+    List<Ticket> findAllByParticipant_Id(Long participantId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    Optional<Tickets> findByQrToken(UUID qrToken);
+    Optional<Ticket> findByQrToken(UUID qrToken);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    Optional<Tickets> findTicketById(Long id);
+    Optional<Ticket> findTicketById(Long id);
 
 }
