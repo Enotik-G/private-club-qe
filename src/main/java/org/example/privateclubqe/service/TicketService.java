@@ -4,14 +4,13 @@ import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.TicketRequest;
 import org.example.privateclubqe.dto.TicketResponse;
 import org.example.privateclubqe.exeption.TicketNotFoundException;
+import org.example.privateclubqe.mapper.TicketMapper;
 import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.model.Ticket;
 import org.example.privateclubqe.repository.ParticipantsRepository;
 import org.example.privateclubqe.repository.TicketsRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -22,6 +21,7 @@ public class TicketService {
 
     private final TicketsRepository ticketsRepository;
     private final ParticipantsRepository participantsRepository;
+    private final TicketMapper ticketMapper;
 
     public TicketResponse create(TicketRequest request) {
         Participant participant = participantsRepository.findById(request.participantId())
@@ -29,15 +29,15 @@ public class TicketService {
 
         Ticket saved = ticketsRepository.save(new Ticket(participant));
 
-        return toResponse(saved);
+        return ticketMapper.toResponse(saved);
     }
 
     public List<TicketResponse> getTicketsByIdParticipant(Long id) {
-        return ticketsRepository.findAllByParticipant_Id(id).stream().map(this::toResponse).toList();
+        return ticketMapper.toListResponse(ticketsRepository.findAllByParticipant_Id(id));
     }
 
     public List<TicketResponse> getAllTickets() {
-        return ticketsRepository.findAll().stream().map(this::toResponse).toList();
+        return ticketMapper.toListResponse(ticketsRepository.findAll());
     }
 
     public void remove(Long id) {
@@ -51,10 +51,6 @@ public class TicketService {
 
         ticket.setQrToken(UUID.randomUUID());
 
-        return toResponse(ticket);
-    }
-
-    private TicketResponse toResponse(Ticket ticket) {
-        return new TicketResponse(ticket.getId(), ticket.getParticipant().getId(), ticket.getQrToken());
+        return ticketMapper.toResponse(ticket);
     }
 }
