@@ -30,7 +30,7 @@ public class ParticipantsService {
     public ParticipantResponse getById(Long id) {
         return participantsRepository.findById(id)
                 .map(this::toResponse)
-                .orElseThrow(() -> new ParticipantNotFoundException(HttpStatus.NOT_FOUND, "Участник c ID " + id + " не найден"));
+                .orElseThrow(() -> new ParticipantNotFoundException("Участник c ID " + id + " не найден"));
     }
 
     public List<ParticipantResponse> getAll() {

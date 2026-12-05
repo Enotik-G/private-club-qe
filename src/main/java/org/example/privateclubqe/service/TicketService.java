@@ -55,6 +55,6 @@ public class TicketService {
     }
 
     private TicketResponse toResponse(Tickets ticket) {
-        return new TicketResponse(ticket.getId(), ticket.getParticipants().getId(), ticket.getQrToken());
+        return new TicketResponse(ticket.getId(), ticket.getParticipant().getId(), ticket.getQrToken());
     }
 }
