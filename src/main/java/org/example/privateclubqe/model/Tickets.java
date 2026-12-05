@@ -24,6 +24,6 @@ public class Tickets{
     private Participant participant;
 
     public Tickets(Participant participant) {
-        this.participant = this.participant;
+        this.participant = participant;
     }
 }
