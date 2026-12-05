@@ -20,6 +20,7 @@ public class Participant {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @EqualsAndHashCode.Exclude
     private Long id;
 
     @Column(nullable = false, length = 255)
@@ -29,8 +30,9 @@ public class Participant {
     @Column(length = 255)
     private String fatherland;
 
-    @OneToMany(mappedBy = "participants", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    private List<Tickets> tickets = new ArrayList<>();
+    @OneToMany(mappedBy = "participant", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @EqualsAndHashCode.Exclude
+    private List<Ticket> tickets = new ArrayList<>();
 }
 
 

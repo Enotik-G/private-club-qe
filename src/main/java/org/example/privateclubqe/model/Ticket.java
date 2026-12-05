@@ -8,12 +8,13 @@ import java.util.UUID;
 @Table(name = "tickets")
 @Getter
 @Setter
-@EqualsAndHashCode
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor
-public class Tickets{
+public class Ticket{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
+    @EqualsAndHashCode.Exclude
     private Long id;
 
     @Column(name = "qr_token", nullable = false, unique = true)
@@ -23,7 +24,8 @@ public class Tickets{
     @JoinColumn(name = "participant_id", nullable = false)
     private Participant participant;
 
-    public Tickets(Participant participant) {
+    public Ticket(Participant participant) {
         this.participant = participant;
     }
 }
+

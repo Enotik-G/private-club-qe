@@ -7,9 +7,7 @@ import org.example.privateclubqe.dto.TicketResponse;
 import org.example.privateclubqe.exeption.ParticipantNotFoundException;
 import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.repository.ParticipantsRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
@@ -39,16 +37,13 @@ public class ParticipantsService {
 
     public void remove(Long id) {
         Participant participant = participantsRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Пользователь не найден"));
+                .orElseThrow(() -> new ParticipantNotFoundException("Участник c ID " + id + " не найден"));
         participantsRepository.delete(participant);
     }
 
     public ParticipantResponse update(Long id, ParticipantRequest request) {
         Participant participant = participantsRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Участник не найден"
-                ));
+                .orElseThrow(() -> new ParticipantNotFoundException("Участник c ID " + id + " не найден"));
 
         participant.setName(request.name());
         participant.setSurname(request.surname());

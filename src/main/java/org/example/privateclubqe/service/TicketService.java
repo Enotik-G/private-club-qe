@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.TicketRequest;
 import org.example.privateclubqe.dto.TicketResponse;
 import org.example.privateclubqe.model.Participant;
-import org.example.privateclubqe.model.Tickets;
+import org.example.privateclubqe.model.Ticket;
 import org.example.privateclubqe.repository.ParticipantsRepository;
 import org.example.privateclubqe.repository.TicketsRepository;
 import org.springframework.http.HttpStatus;
@@ -27,13 +27,13 @@ public class TicketService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Участник не найден"));
 
-        Tickets saved = ticketsRepository.save(new Tickets(participant));
+        Ticket saved = ticketsRepository.save(new Ticket(participant));
 
         return toResponse(saved);
     }
 
     public List<TicketResponse> getTicketsByIdParticipant(Long id) {
-        return ticketsRepository.findAllByParticipants_Id(id).stream().map(this::toResponse).toList();
+        return ticketsRepository.findAllByParticipant_Id(id).stream().map(this::toResponse).toList();
     }
 
     public List<TicketResponse> getAllTickets() {
@@ -46,7 +46,7 @@ public class TicketService {
 
     @Transactional
     public TicketResponse update(Long id) {
-        Tickets ticket = ticketsRepository.findTicketById(id)
+        Ticket ticket = ticketsRepository.findTicketById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Билет не найден"));
 
         ticket.setQrToken(UUID.randomUUID());
@@ -54,7 +54,7 @@ public class TicketService {
         return toResponse(ticket);
     }
 
-    private TicketResponse toResponse(Tickets ticket) {
+    private TicketResponse toResponse(Ticket ticket) {
         return new TicketResponse(ticket.getId(), ticket.getParticipant().getId(), ticket.getQrToken());
     }
 }
