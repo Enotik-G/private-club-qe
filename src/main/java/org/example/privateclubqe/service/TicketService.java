@@ -3,6 +3,7 @@ package org.example.privateclubqe.service;
 import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.TicketRequest;
 import org.example.privateclubqe.dto.TicketResponse;
+import org.example.privateclubqe.exeption.TicketNotFoundException;
 import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.model.Ticket;
 import org.example.privateclubqe.repository.ParticipantsRepository;
@@ -24,8 +25,7 @@ public class TicketService {
 
     public TicketResponse create(TicketRequest request) {
         Participant participant = participantsRepository.findById(request.participantId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Участник не найден"));
+                .orElseThrow(() -> new TicketNotFoundException("Участник не найден"));
 
         Ticket saved = ticketsRepository.save(new Ticket(participant));
 
@@ -47,7 +47,7 @@ public class TicketService {
     @Transactional
     public TicketResponse update(Long id) {
         Ticket ticket = ticketsRepository.findTicketById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Билет не найден"));
+                .orElseThrow(() -> new TicketNotFoundException("Билет не найден"));
 
         ticket.setQrToken(UUID.randomUUID());
 
