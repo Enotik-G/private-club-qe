@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class ParticipantExceptionHandler {
 
     @ExceptionHandler(ParticipantNotFoundException.class)
     public ResponseEntity<String> handleParticipantNotFound(ParticipantNotFoundException ex) {
