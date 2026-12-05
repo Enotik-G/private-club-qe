@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.privateclubqe.dto.ParticipantRequest;
 import org.example.privateclubqe.dto.ParticipantResponse;
 import org.example.privateclubqe.dto.TicketResponse;
+import org.example.privateclubqe.exeption.ParticipantNotFoundException;
 import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.repository.ParticipantsRepository;
 import org.springframework.http.HttpStatus;
@@ -29,7 +30,7 @@ public class ParticipantsService {
     public ParticipantResponse getById(Long id) {
         return participantsRepository.findById(id)
                 .map(this::toResponse)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Участник не найден"));
+                .orElseThrow(() -> new ParticipantNotFoundException(HttpStatus.NOT_FOUND, "Участник c ID " + id + " не найден"));
     }
 
     public List<ParticipantResponse> getAll() {
