@@ -9,6 +9,8 @@ import org.example.privateclubqe.model.Participant;
 import org.example.privateclubqe.model.Ticket;
 import org.example.privateclubqe.repository.ParticipantsRepository;
 import org.example.privateclubqe.repository.TicketsRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,8 +38,8 @@ public class TicketService {
         return ticketMapper.toListResponse(ticketsRepository.findAllByParticipant_Id(id));
     }
 
-    public List<TicketResponse> getAllTickets() {
-        return ticketMapper.toListResponse(ticketsRepository.findAll());
+    public Page<TicketResponse> getAllTickets(Pageable pageable) {
+        return ticketsRepository.findAll(pageable).map(ticketMapper::toResponse);
     }
 
     public void remove(Long id) {
