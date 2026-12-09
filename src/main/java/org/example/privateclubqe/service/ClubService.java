@@ -22,6 +22,6 @@ public class ClubService {
                 .orElseThrow(() -> new TicketNotFoundException("QR-код недействителен, вход запрещён"));
         ticket.setQrToken(UUID.randomUUID());
         Participant participant = ticket.getParticipant();
-        return new ClubResponse(participant.getName(), participant.getSurname(), participant.getFatherland());
+        return new ClubResponse(participant.getSurname(), participant.getName(), participant.getFatherland());
     }
 }
