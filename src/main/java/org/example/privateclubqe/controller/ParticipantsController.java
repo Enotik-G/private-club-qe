@@ -20,13 +20,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
-@RequestMapping("api/v1/participant")
+@RequestMapping("/api/v1/participant")
 @RequiredArgsConstructor
 public class ParticipantsController {
 
     private final ParticipantsService participantsService;
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<Page<ParticipantResponse>> getAllParticipant(@PageableDefault(size = 10) Pageable pageable) {
         return ResponseEntity.ok(participantsService.getAll(pageable));
     }
