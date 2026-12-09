@@ -1,4 +1,4 @@
-package org.example.privateclubqe.controller;
+package org.example.privateclubqe.advice;
 
 import org.example.privateclubqe.exeption.TicketNotFoundException;
 import org.springframework.http.HttpStatus;
