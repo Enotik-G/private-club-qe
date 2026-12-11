@@ -83,10 +83,12 @@ public class ParticipantsServiceTest {
 
         ParticipantResponse response = participantsService.create(request);
         ArgumentCaptor<Participant> captor = ArgumentCaptor.forClass(Participant.class);
-        Participant captured = captor.getValue();
 
         verify(participantsRepository).save(captor.capture());
         verify(participantMapper).toResponse(participant);
+
+        Participant captured = captor.getValue();
+
         assertEquals(expectedResponse, response);
         assertEquals("Test", captured.getName());
         assertEquals("Testov", captured.getSurname());
@@ -167,6 +169,61 @@ public class ParticipantsServiceTest {
         assertEquals("Участник c ID " + id + " не найден", exception.getMessage());
         verifyNoInteractions(participantMapper);
         verify(participantsRepository).findById(id);
+    }
+
+    @Test
+    void update_shouldReturnUpdatedParticipant() {
+        Long id = 1L;
+        Participant participant = new Participant("Fatherland", "Surname", "Name");
+        participant.setId(id);
+
+        ParticipantResponse expectedResponse = new ParticipantResponse(
+                id, "Update", "Updatov", "Updatovich", List.of()
+        );
+
+        ParticipantRequest requestUpdate = new ParticipantRequest(
+                "Updatovich",
+                "Updatov",
+                "Update"
+        );
+
+        when(participantsRepository.findById(id)).thenReturn(Optional.of(participant));
+        when(participantsRepository.save(any(Participant.class))).thenReturn(participant);
+        when(participantMapper.toResponse(participant)).thenReturn(expectedResponse);
+
+        ArgumentCaptor<Participant> captor = ArgumentCaptor.forClass(Participant.class);
+
+        ParticipantResponse response = participantsService.update(id, requestUpdate);
+
+        verify(participantMapper).toResponse(participant);
+        verify(participantsRepository).save(captor.capture());
+        verify(participantsRepository).findById(id);
+
+        Participant captured = captor.getValue();
+
+        assertEquals(expectedResponse, response);
+        assertEquals(requestUpdate.fatherland(), captured.getFatherland());
+        assertEquals(requestUpdate.name(), captured.getName());
+        assertEquals(requestUpdate.surname(), captured.getSurname());
+
+    }
+
+    @Test
+    void update_shouldReturnUpdatedParticipantNotFound() {
+        Long id = 1L;
+
+        ParticipantRequest request = new ParticipantRequest(
+                "Testovich", "Testov", "Test"
+        );
+
+        when(participantsRepository.findById(id)).thenReturn(Optional.empty());
+        ParticipantNotFoundException exception =
+                assertThrows(ParticipantNotFoundException.class, () -> participantsService.update(id, request));
+
+        assertEquals("Участник c ID " + id + " не найден", exception.getMessage());
+        verifyNoInteractions(participantMapper);
+        verify(participantsRepository).findById(id);
+        verify(participantsRepository, never()).save(any(Participant.class));
     }
 
 
