@@ -58,8 +58,8 @@ public class ParticipantsServiceTest {
 
         ParticipantNotFoundException exception =
                 assertThrows(ParticipantNotFoundException.class, () -> participantsService.remove(id));
-        assertEquals("Участник c ID " + id + " не найден", exception.getMessage());
 
+        assertEquals("Участник c ID " + id + " не найден", exception.getMessage());
         verify(participantsRepository, never()).delete(any());
     }
 
@@ -134,6 +134,40 @@ public class ParticipantsServiceTest {
 
     }
 
+    @Test
+    void getById_shouldReturnParticipantById() {
+        Long id = 1L;
+
+        Participant participant = new Participant("Fatherland", "surname", "name");
+        participant.setId(id);
+        ParticipantResponse expectedResponse = new ParticipantResponse(
+                id, "Name", "Surname", "Fatherland", List.of()
+        );
+
+        when(participantsRepository.findById(id)).thenReturn(Optional.of(participant));
+        when(participantMapper.toResponse(participant)).thenReturn(expectedResponse);
+
+        ParticipantResponse response = participantsService.getById(id);
+
+        verify(participantsRepository).findById(id);
+        verify(participantMapper).toResponse(participant);
+
+        assertEquals(expectedResponse, response);
+    }
+
+    @Test
+    void getById_shouldThrowException_whenParticipantNotFound() {
+        Long id = 1L;
+        when(participantsRepository.findById(id)).thenReturn(Optional.empty());
+
+        ParticipantNotFoundException exception = assertThrows(
+                ParticipantNotFoundException.class, () -> participantsService.getById(id)
+        );
+
+        assertEquals("Участник c ID " + id + " не найден", exception.getMessage());
+        verifyNoInteractions(participantMapper);
+        verify(participantsRepository).findById(id);
+    }
 
 
 }
