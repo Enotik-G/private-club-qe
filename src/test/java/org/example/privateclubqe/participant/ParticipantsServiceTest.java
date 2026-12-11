@@ -13,6 +13,10 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -79,16 +83,57 @@ public class ParticipantsServiceTest {
 
         ParticipantResponse response = participantsService.create(request);
         ArgumentCaptor<Participant> captor = ArgumentCaptor.forClass(Participant.class);
-        verify(participantsRepository).save(captor.capture());
-
         Participant captured = captor.getValue();
 
+        verify(participantsRepository).save(captor.capture());
+        verify(participantMapper).toResponse(participant);
         assertEquals(expectedResponse, response);
         assertEquals("Test", captured.getName());
         assertEquals("Testov", captured.getSurname());
         assertEquals("Testovich", captured.getFatherland());
 
     }
+
+    @Test
+    void getAll_shouldReturnPageOfParticipants() {
+        List<Participant> participants = List.of(
+                new Participant(),
+                new Participant("Testovich", "Testov", "Test")
+        );
+        participants.getFirst().setId(0L);
+        participants.getLast().setId(1L);
+
+        List<ParticipantResponse> expectedResponce = List.of(
+                new ParticipantResponse(0L,"Test", "Testov", "Testovich", List.of()),
+                new ParticipantResponse(1L, "Test1", "Testov1", "Testovich1", List.of())
+        );
+
+        Pageable pageable = PageRequest.of(0, 10);
+        Page<Participant> page = new PageImpl<>(
+                participants,
+                pageable,
+                participants.size()
+        );
+
+        when(participantsRepository.findAll(pageable)).thenReturn(page);
+        when(participantMapper.toResponse(participants.getFirst())).thenReturn(expectedResponce.getFirst());
+        when(participantMapper.toResponse(participants.getLast())).thenReturn(expectedResponce.getLast());
+
+        Page<ParticipantResponse> response = participantsService.getAll(pageable);
+
+        verify(participantsRepository).findAll(pageable);
+        verify(participantMapper).toResponse(participants.getFirst());
+        verify(participantMapper).toResponse(participants.getLast());
+
+        assertEquals(expectedResponce, response.getContent());
+
+        assertEquals(2, response.getTotalElements());
+        assertEquals(1, response.getTotalPages());
+        assertEquals(0, response.getNumber());
+        assertEquals(10, response.getSize());
+
+    }
+
 
 
 }
