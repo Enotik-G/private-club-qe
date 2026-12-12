@@ -15,7 +15,14 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.PageRequest;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -59,18 +66,20 @@ public class TicketServiceTest {
 
     @Test
     void create_shouldSaveAndReturnTicket() {
-        Long id = 1L;
+        Long ticketId = 1L;
+        Long participantId = 1L;
+
         UUID qr = UUID.randomUUID();
         Participant participant = new Participant("Testovich", "Testov", "Test");
         Ticket ticket = new Ticket(participant);
 
-        ticket.setId(id);
+        ticket.setId(ticketId);
         ticket.setQrToken(qr);
 
-        TicketRequest request = new TicketRequest(id);
-        TicketResponse expectedResponse = new TicketResponse(id, id, qr);
+        TicketRequest request = new TicketRequest(ticketId);
+        TicketResponse expectedResponse = new TicketResponse(ticketId, participantId, qr);
 
-        when(participantsRepository.findById(id)).thenReturn(Optional.of(participant));
+        when(participantsRepository.findById(ticketId)).thenReturn(Optional.of(participant));
         when(ticketsRepository.save(any(Ticket.class))).thenReturn(ticket);
         when(ticketMapper.toResponse(ticket)).thenReturn(expectedResponse);
 
@@ -80,7 +89,7 @@ public class TicketServiceTest {
 
         verify(ticketsRepository).save(captor.capture());
         verify(ticketMapper).toResponse(ticket);
-        verify(participantsRepository).findById(id);
+        verify(participantsRepository).findById(ticketId);
 
         Ticket capture = captor.getValue();
 
@@ -89,5 +98,49 @@ public class TicketServiceTest {
         assertEquals(participant, capture.getParticipant());
     }
 
+    @Test
+    void getAllTickets_shouldReturnPageOfTickets() {
+        Participant participant = new Participant();
+        Participant participant1 = new Participant();
+
+        List<Ticket> tickets = List.of(
+                new Ticket(participant),
+                new Ticket(participant1)
+        );
+
+        tickets.getFirst().setId(1L);
+        tickets.getLast().setId(2L);
+
+        UUID qr1 = UUID.randomUUID();
+        UUID qr2 = UUID.randomUUID();
+
+        List<TicketResponse> expectedResponse = List.of(
+                new TicketResponse(1L, 1L, qr1),
+                new TicketResponse(2L, 2L, qr2)
+        );
+
+        Pageable pageable = PageRequest.of(0, 10);
+        Page<Ticket> page = new PageImpl<>(
+                tickets,
+                pageable,
+                tickets.size()
+        );
+
+        when(ticketsRepository.findAll(pageable)).thenReturn(page);
+        when(ticketMapper.toResponse(tickets.getFirst())).thenReturn(expectedResponse.getFirst());
+        when(ticketMapper.toResponse(tickets.getLast())).thenReturn(expectedResponse.getLast());
+
+        Page<TicketResponse> response = ticketService.getAllTickets(pageable);
+
+        verify(ticketsRepository).findAll(pageable);
+        verify(ticketMapper).toResponse(tickets.getFirst());
+        verify(ticketMapper).toResponse(tickets.getLast());
+
+        assertEquals(expectedResponse, response.getContent());
+        assertEquals(2, response.getTotalElements());
+        assertEquals(1, response.getTotalPages());
+        assertEquals(0, response.getNumber());
+        assertEquals(10, response.getSize());
+    }
 
 }
