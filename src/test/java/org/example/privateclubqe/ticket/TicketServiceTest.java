@@ -102,6 +102,8 @@ public class TicketServiceTest {
     void getAllTickets_shouldReturnPageOfTickets() {
         Participant participant = new Participant();
         Participant participant1 = new Participant();
+        participant.setId(1L);
+        participant.setId(2L);
 
         List<Ticket> tickets = List.of(
                 new Ticket(participant),
@@ -111,8 +113,8 @@ public class TicketServiceTest {
         tickets.getFirst().setId(1L);
         tickets.getLast().setId(2L);
 
-        UUID qr1 = UUID.randomUUID();
-        UUID qr2 = UUID.randomUUID();
+        UUID qr1 = tickets.getFirst().getQrToken();
+        UUID qr2 = tickets.getLast().getQrToken();
 
         List<TicketResponse> expectedResponse = List.of(
                 new TicketResponse(1L, 1L, qr1),
