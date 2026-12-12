@@ -1,2 +1,15 @@
 services:
-  $END$
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5423:5432"
+
+    volumes:
+      - private-club-data:/var/lib/postgresql
+
+volumes:
+  private-club-data:
