@@ -15,18 +15,17 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
 @Table(name = "tickets")
 @Getter
 @Setter
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor
 public class Ticket {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @EqualsAndHashCode.Exclude
     private Long id;
 
     @Column(name = "qr_token", nullable = false, unique = true)
@@ -38,6 +37,20 @@ public class Ticket {
 
     public Ticket(Participant participant) {
         this.participant = participant;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+
+        if (!(o instanceof Ticket ticket)) return false;
+
+        return getId() != null && getId().equals(ticket.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Ticket.class.hashCode();
     }
 }
 
