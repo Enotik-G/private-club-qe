@@ -43,7 +43,10 @@ public class TicketService {
     }
 
     public void remove(Long id) {
-        ticketsRepository.deleteById(id);
+        Ticket ticket = ticketsRepository.findById(id).orElseThrow(
+                () -> new TicketNotFoundException("Билет с таким" + id + "не найден")
+        );
+        ticketsRepository.delete(ticket);
     }
 
     @Transactional

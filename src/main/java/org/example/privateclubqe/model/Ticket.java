@@ -26,7 +26,6 @@ import java.util.UUID;
 public class Ticket {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Setter(AccessLevel.NONE)
     @EqualsAndHashCode.Exclude
     private Long id;
 
