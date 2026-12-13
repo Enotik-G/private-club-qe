@@ -43,7 +43,7 @@ public class TicketService {
     }
 
     public void remove(Long id) {
-        Ticket ticket = ticketsRepository.findById(id).orElseThrow(
+         Ticket ticket = ticketsRepository.findById(id).orElseThrow(
                 () -> new TicketNotFoundException("Билет с таким" + id + "не найден")
         );
         ticketsRepository.delete(ticket);
@@ -55,7 +55,7 @@ public class TicketService {
                 .orElseThrow(() -> new TicketNotFoundException("Билет не найден"));
 
         ticket.setQrToken(UUID.randomUUID());
-
+        ticketsRepository.save(ticket);
         return ticketMapper.toResponse(ticket);
     }
 }

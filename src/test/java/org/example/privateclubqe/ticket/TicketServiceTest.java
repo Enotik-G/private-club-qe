@@ -19,7 +19,6 @@ import org.springframework.data.domain.PageRequest;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
@@ -143,6 +142,87 @@ public class TicketServiceTest {
         assertEquals(1, response.getTotalPages());
         assertEquals(0, response.getNumber());
         assertEquals(10, response.getSize());
+    }
+
+    @Test
+    void getTicketsByIdParticipant_shouldReturnTicketsByParticipantId() {
+        Participant participant = new Participant("Testovich", "Testov", "Test");
+        participant.setId(1L);
+
+        List<Ticket> tickets = List.of(
+                new Ticket(participant),
+                new Ticket(participant)
+        );
+
+        tickets.getFirst().setId(1L);
+        tickets.getLast().setId(2L);
+
+        List<TicketResponse> expectedResponse = List.of(
+                new TicketResponse(1L, 1L, tickets.getFirst().getQrToken()),
+                new TicketResponse(2L, 1L, tickets.getLast().getQrToken())
+        );
+
+        when(ticketsRepository.findAllByParticipant_Id(anyLong())).thenReturn(tickets);
+        when(ticketMapper.toListResponse(tickets)).thenReturn(expectedResponse);
+
+        List<TicketResponse> responses = ticketService.getTicketsByIdParticipant(1L);
+
+        verify(ticketMapper).toListResponse(tickets);
+        verify(ticketsRepository).findAllByParticipant_Id(1L);
+
+        assertEquals(expectedResponse, responses);
+
+    }
+
+    @Test
+    void update_shouldReturnUpdatedTickets() {
+        Long ticketId = 1L;
+        Long participantId = 1L;
+
+        Participant participant = new Participant();
+        participant.setId(participantId);
+
+        UUID oldQr = UUID.randomUUID();
+        Ticket ticket = new Ticket();
+        ticket.setId(ticketId);
+        ticket.setQrToken(oldQr);
+        ticket.setParticipant(participant);
+
+        TicketResponse expectedResponse = new TicketResponse(
+                ticketId, participantId, ticket.getQrToken()
+        );
+
+        when(ticketsRepository.findTicketById(ticketId)).thenReturn(Optional.of(ticket));
+        when(ticketsRepository.save(any(Ticket.class))).thenReturn(ticket);
+        when(ticketMapper.toResponse(ticket)).thenReturn(expectedResponse);
+
+        ArgumentCaptor<Ticket> captor = ArgumentCaptor.forClass(Ticket.class);
+
+        TicketResponse response = ticketService.update(ticketId);
+
+        verify(ticketMapper).toResponse(ticket);
+        verify(ticketsRepository).findTicketById(ticketId);
+        verify(ticketsRepository).save(captor.capture());
+
+        Ticket captured = captor.getValue();
+
+        assertEquals(expectedResponse, response);
+        assertNotNull(captured.getQrToken());
+        assertNotEquals(oldQr, captured.getQrToken());
+        assertEquals(ticketId, captured.getId());
+    }
+
+    @Test
+    void update_shouldReturnUpdatedTicketsNotFound() {
+        Long id = 1L;
+        when(ticketsRepository.findTicketById(id)).thenReturn(Optional.empty());
+        TicketNotFoundException exception = assertThrows(TicketNotFoundException.class, () -> ticketService.update(id));
+
+        assertEquals("Билет не найден", exception.getMessage());
+        verifyNoInteractions(ticketMapper);
+        verify(ticketsRepository).findTicketById(id);
+        verify(ticketsRepository, never()).save(any(Ticket.class));
+
     }
 
 }
