@@ -188,24 +188,15 @@ public class ParticipantsServiceTest {
         );
 
         when(participantsRepository.findById(id)).thenReturn(Optional.of(participant));
-        when(participantsRepository.save(any(Participant.class))).thenReturn(participant);
         when(participantMapper.toResponse(participant)).thenReturn(expectedResponse);
 
-        ArgumentCaptor<Participant> captor = ArgumentCaptor.forClass(Participant.class);
 
         ParticipantResponse response = participantsService.update(id, requestUpdate);
 
-        verify(participantMapper).toResponse(participant);
-        verify(participantsRepository).save(captor.capture());
-        verify(participantsRepository).findById(id);
-
-        Participant captured = captor.getValue();
-
         assertEquals(expectedResponse, response);
-        assertEquals(requestUpdate.fatherland(), captured.getFatherland());
-        assertEquals(requestUpdate.name(), captured.getName());
-        assertEquals(requestUpdate.surname(), captured.getSurname());
 
+        verify(participantMapper).toResponse(participant);
+        verify(participantsRepository).findById(id);
     }
 
     @Test

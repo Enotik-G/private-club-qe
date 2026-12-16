@@ -52,8 +52,6 @@ public class ParticipantsService {
         participant.setSurname(request.surname());
         participant.setFatherland(request.fatherland());
 
-        Participant participantSave = participantsRepository.save(participant);
-
-        return participantMapper.toResponse(participantSave);
+        return participantMapper.toResponse(participant);
     }
 }
