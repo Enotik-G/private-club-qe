@@ -55,7 +55,6 @@ public class TicketService {
                 .orElseThrow(() -> new TicketNotFoundException("Билет не найден"));
 
         ticket.setQrToken(UUID.randomUUID());
-        ticketsRepository.save(ticket);
         return ticketMapper.toResponse(ticket);
     }
 }

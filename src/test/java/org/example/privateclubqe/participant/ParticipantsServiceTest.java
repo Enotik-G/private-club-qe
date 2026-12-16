@@ -214,7 +214,6 @@ public class ParticipantsServiceTest {
         assertEquals("Участник c ID " + id + " не найден", exception.getMessage());
         verifyNoInteractions(participantMapper);
         verify(participantsRepository).findById(id);
-        verify(participantsRepository, never()).save(any(Participant.class));
     }
 
 

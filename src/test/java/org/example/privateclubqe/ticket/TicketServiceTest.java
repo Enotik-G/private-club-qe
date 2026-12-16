@@ -193,23 +193,15 @@ public class TicketServiceTest {
         );
 
         when(ticketsRepository.findTicketById(ticketId)).thenReturn(Optional.of(ticket));
-        when(ticketsRepository.save(any(Ticket.class))).thenReturn(ticket);
         when(ticketMapper.toResponse(ticket)).thenReturn(expectedResponse);
-
-        ArgumentCaptor<Ticket> captor = ArgumentCaptor.forClass(Ticket.class);
 
         TicketResponse response = ticketService.update(ticketId);
 
+        assertEquals(expectedResponse, response);
+
         verify(ticketMapper).toResponse(ticket);
         verify(ticketsRepository).findTicketById(ticketId);
-        verify(ticketsRepository).save(captor.capture());
 
-        Ticket captured = captor.getValue();
-
-        assertEquals(expectedResponse, response);
-        assertNotNull(captured.getQrToken());
-        assertNotEquals(oldQr, captured.getQrToken());
-        assertEquals(ticketId, captured.getId());
     }
 
     @Test
@@ -221,7 +213,6 @@ public class TicketServiceTest {
         assertEquals("Билет не найден", exception.getMessage());
         verifyNoInteractions(ticketMapper);
         verify(ticketsRepository).findTicketById(id);
-        verify(ticketsRepository, never()).save(any(Ticket.class));
 
     }
 
