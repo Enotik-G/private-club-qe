@@ -25,6 +25,7 @@ public class TicketService {
     private final ParticipantsRepository participantsRepository;
     private final TicketMapper ticketMapper;
 
+    @Transactional
     public TicketResponse create(TicketRequest request) {
         Participant participant = participantsRepository.findById(request.participantId())
                 .orElseThrow(() -> new TicketNotFoundException("Участник не найден"));
@@ -34,14 +35,17 @@ public class TicketService {
         return ticketMapper.toResponse(saved);
     }
 
+    @Transactional(readOnly = true)
     public List<TicketResponse> getTicketsByIdParticipant(Long id) {
         return ticketMapper.toListResponse(ticketsRepository.findAllByParticipant_Id(id));
     }
 
+    @Transactional(readOnly = true)
     public Page<TicketResponse> getAllTickets(Pageable pageable) {
         return ticketsRepository.findAll(pageable).map(ticketMapper::toResponse);
     }
 
+    @Transactional
     public void remove(Long id) {
          Ticket ticket = ticketsRepository.findById(id).orElseThrow(
                 () -> new TicketNotFoundException("Билет с таким" + id + "не найден")
